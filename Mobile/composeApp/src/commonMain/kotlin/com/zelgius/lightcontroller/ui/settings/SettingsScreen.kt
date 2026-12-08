@@ -248,7 +248,7 @@ private fun Content(
             }
         }
 
-        if (selfHostedIp() == null) {
+        if (selfHostedIp() != null) {
             Text(
                 text = stringResource(Res.string.netatmo_token),
                 style = MaterialTheme.typography.headlineMedium
