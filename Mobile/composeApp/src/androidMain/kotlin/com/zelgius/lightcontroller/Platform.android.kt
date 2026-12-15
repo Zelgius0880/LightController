@@ -31,6 +31,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.utils.io.ByteReadChannel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import okhttp3.OkHttpClient
@@ -90,24 +92,25 @@ actual class Factory(
             contentValues
         )
 
-        uri?.let { targetUri ->
-            try {
-                contentResolver.openOutputStream(targetUri)?.use { outputStream ->
-                    outputStream.write(bytes)
-                }
+        return withContext(Dispatchers.IO) {
+            uri?.let { targetUri ->
+                try {
+                    contentResolver.openOutputStream(targetUri)?.use { outputStream ->
+                        outputStream.write(bytes)
+                    }
 
-                contentValues.clear()
-                contentValues.put(MediaStore.MediaColumns.IS_PENDING, 0)
-                contentResolver.update(targetUri, contentValues, null, null)
-                return true
-            } catch (e: Exception) {
-                e.printStackTrace()
-                // Clean up the failed entry if necessary
-                contentResolver.delete(targetUri, null, null)
-                return false
-            }
+                    contentValues.clear()
+                    contentValues.put(MediaStore.MediaColumns.IS_PENDING, 0)
+                    contentResolver.update(targetUri, contentValues, null, null)
+                    return@withContext true
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    // Clean up the failed entry if necessary
+                    contentResolver.delete(targetUri, null, null)
+                    return@withContext false
+                }
+            } ?: false
         }
-        return false
     }
 }
 

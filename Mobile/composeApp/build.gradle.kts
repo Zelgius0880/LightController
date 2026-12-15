@@ -40,9 +40,9 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.logging.interceptor)
-            implementation(libs.androidx.work.runtime.ktx)
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.crashlytics)
+            implementation(project(":dailyWorker"))
         }
 
         commonMain.dependencies {

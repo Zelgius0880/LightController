@@ -97,7 +97,7 @@ bool ImageRenderer::renderImage(
     vTaskDelay(pdMS_TO_TICKS(500));
 
     EPD_13IN3E_Display(image);
-    vTaskDelay(pdMS_TO_TICKS(3000));
+    vTaskDelay(pdMS_TO_TICKS(5000));
 
     EPD_13IN3E_Sleep();
     DEV_Delay_ms(2000);
