@@ -42,7 +42,7 @@ kotlin {
             implementation(libs.logging.interceptor)
             implementation(project.dependencies.platform(libs.firebase.bom))
             implementation(libs.firebase.crashlytics)
-            implementation(project(":dailyWorker"))
+            implementation("com.zelgius.dailyworker:dailyWorker")
         }
 
         commonMain.dependencies {
